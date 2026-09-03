@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>人物自动对齐</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="panel">
+      <header class="panel-header">
+        <h1>人物自动对齐</h1>
+        <button id="refreshButton" class="icon-button" title="刷新图层状态" aria-label="刷新图层状态">
+          ↻
+        </button>
+      </header>
+
+      <section class="status-section" aria-live="polite">
+        <div class="status-indicator" id="statusIndicator"></div>
+        <div class="status-copy">
+          <div id="statusText">请选择两个人物图层</div>
+          <div id="resultText" class="result-text"></div>
+        </div>
+      </section>
+
+      <section class="layer-section">
+        <div class="field-label">原人物图层</div>
+        <div class="layer-row">
+          <div class="layer-value" id="sourceLayerName">未设置</div>
+          <button id="setSourceButton" class="command-button secondary-button">设为原人物</button>
+        </div>
+
+        <div class="field-label">AI 合成图层</div>
+        <div class="layer-row">
+          <div class="layer-value" id="targetLayerName">未设置</div>
+          <button id="setTargetButton" class="command-button secondary-button">设为目标</button>
+        </div>
+      </section>
+
+      <div class="divider"></div>
+
+      <section class="settings-section">
+        <label class="field-label" for="prioritySelect">对齐优先级</label>
+        <sp-picker id="prioritySelect" size="m">
+          <sp-menu slot="options">
+            <sp-menu-item value="face" selected>脸部</sp-menu-item>
+            <sp-menu-item value="silhouette">整体轮廓</sp-menu-item>
+          </sp-menu>
+        </sp-picker>
+
+        <label class="field-label" for="modeSelect">变换模式</label>
+        <sp-picker id="modeSelect" size="m">
+          <sp-menu slot="options">
+            <sp-menu-item value="auto" selected>自动</sp-menu-item>
+            <sp-menu-item value="translation">仅平移</sp-menu-item>
+            <sp-menu-item value="similarity">位置、比例、角度</sp-menu-item>
+            <sp-menu-item value="affine">仿射变换</sp-menu-item>
+            <sp-menu-item value="perspective">透视变换</sp-menu-item>
+          </sp-menu>
+        </sp-picker>
+
+        <label class="field-label" for="qualitySelect">重采样质量</label>
+        <sp-picker id="qualitySelect" size="m">
+          <sp-menu slot="options">
+            <sp-menu-item value="lanczos" selected>高质量</sp-menu-item>
+            <sp-menu-item value="cubic">平滑</sp-menu-item>
+            <sp-menu-item value="linear">快速</sp-menu-item>
+            <sp-menu-item value="nearest">最近邻</sp-menu-item>
+          </sp-menu>
+        </sp-picker>
+
+        <label class="field-label" for="opacityInput">结果图层不透明度</label>
+        <div class="number-row">
+          <input id="opacityInput" type="number" min="1" max="100" step="1" value="100" />
+          <span>%</span>
+        </div>
+      </section>
+
+      <section class="action-section">
+        <button id="alignButton" class="command-button primary-button">人物自动对齐</button>
+        <button id="checkServiceButton" class="command-button secondary-button">检查本地服务</button>
+      </section>
+
+      <footer class="plugin-meta">
+        <div class="meta-row">
+          <span>版本</span>
+          <strong>1.0.10</strong>
+        </div>
+        <div class="meta-row">
+          <span>制作人</span>
+          <strong>麦芽糖的羟基</strong>
+        </div>
+        <div class="copyright-text">Copyright © 2026 麦芽糖的羟基</div>
+      </footer>
+    </main>
+    <script src="index.js"></script>
+  </body>
+</html>

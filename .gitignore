@@ -1,0 +1,29 @@
+# Private ownership keys must never be published.
+*.key
+*.pem
+*.pfx
+*.p12
+.env
+.env.*
+!.env.example
+
+# Local environments, generated packages, samples, and diagnostics.
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.log
+backups/
+release/
+installer/build/
+installer/dist/
+installer/output/
+installer/*.spec
+*.exe
+*.zip
+*.ccx
+*.psd
+*.psb
+.DS_Store
+Thumbs.db
+desktop.ini

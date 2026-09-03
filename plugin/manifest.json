@@ -1,0 +1,37 @@
+{
+  "manifestVersion": 5,
+  "id": "com.dq.person-align",
+  "name": "人物自动对齐",
+  "version": "1.0.10",
+  "main": "index.html",
+  "host": {
+    "app": "PS",
+    "minVersion": "25.0.0"
+  },
+  "requiredPermissions": {
+    "network": {
+      "domains": "all"
+    }
+  },
+  "entrypoints": [
+    {
+      "type": "panel",
+      "id": "personAlignPanel",
+      "label": {
+        "default": "人物自动对齐"
+      },
+      "minimumSize": {
+        "width": 280,
+        "height": 420
+      },
+      "preferredDockedSize": {
+        "width": 320,
+        "height": 560
+      },
+      "preferredFloatingSize": {
+        "width": 360,
+        "height": 600
+      }
+    }
+  ]
+}
