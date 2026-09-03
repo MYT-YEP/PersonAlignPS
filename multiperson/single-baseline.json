@@ -1,0 +1,7 @@
+{
+  "service/alignment.py": "7eaea8adb13542afebedfa5ea47939e0136f390907274c59304565477fd9a83a",
+  "service/server.py": "bbaf9b2f9ffcf6aa64c3fefd63005948cdad94ec1cd424c9b9990efd1e00a0b4",
+  "service/protocol.py": "37bf60965a9cc020661314d0838a7dc45ceb2784b688ba415aba443518db0602",
+  "plugin/index.js#before-attachEvents": "ddbb6fca043986082d9057d3a53d154686cfae17fe08ecfe3a47408ea78e7d6e",
+  "plugin/styles.css": "d7156040b5622a293d5fa6e2a93c8158213bbb2ed66c30a29ffe92a14f9e0a04"
+}

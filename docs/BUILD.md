@@ -11,7 +11,8 @@
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --requirement service\requirements.txt
 .\.venv\Scripts\python.exe -c "import mediapipe as mp; p=mp.solutions.pose.Pose(static_image_mode=True, model_complexity=2, enable_segmentation=True); p.close()"
-.\.venv\Scripts\python.exe service\server.py
+.\multiperson\install-model.ps1
+.\.venv\Scripts\python.exe service\server_unified.py
 ```
 
 首次安装依赖和准备 Pose Heavy 模型需要联网。常规对齐请求在本机处理。
@@ -43,7 +44,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File installer\build_service.
 ```
 
 如果 Inno Setup 安装在其他目录，请替换编译器路径。
-输出为 `installer\output\PersonAlignPS-1.0.10-Setup.exe`。
+输出为 `installer\output\PersonAlignPS-2.0.0-Setup.exe`。多人源码与模型安装脚本在 `multiperson/`；打包时内置多人模型。
 `installer\build_installer.ps1` 可以串联服务和安装器构建，但要求上述编译器路径，
 且需要事先运行 `scripts\package.ps1` 生成手工插件 ZIP。
 

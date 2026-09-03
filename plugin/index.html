@@ -5,14 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>人物自动对齐</title>
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="multi.css" />
   </head>
   <body>
     <main class="panel">
       <header class="panel-header">
         <h1>人物自动对齐</h1>
-        <button id="refreshButton" class="icon-button" title="刷新图层状态" aria-label="刷新图层状态">
-          ↻
-        </button>
       </header>
 
       <section class="status-section" aria-live="polite">
@@ -24,7 +22,10 @@
       </section>
 
       <section class="layer-section">
-        <div class="field-label">原人物图层</div>
+        <div class="layer-selection-heading">
+          <div class="field-label">原人物图层</div>
+          <button id="refreshButton" class="icon-button" title="清空原图与目标图层选择" aria-label="清空原图与目标图层选择">↻</button>
+        </div>
         <div class="layer-row">
           <div class="layer-value" id="sourceLayerName">未设置</div>
           <button id="setSourceButton" class="command-button secondary-button">设为原人物</button>
@@ -40,6 +41,32 @@
       <div class="divider"></div>
 
       <section class="settings-section">
+        <label class="field-label" for="personCountSelect">人数</label>
+        <sp-picker id="personCountSelect" size="m">
+          <sp-menu slot="options">
+            <sp-menu-item value="1" selected>一人</sp-menu-item>
+            <sp-menu-item value="2">两人</sp-menu-item>
+            <sp-menu-item value="3">三人</sp-menu-item>
+            <sp-menu-item value="4">四人</sp-menu-item>
+          </sp-menu>
+        </sp-picker>
+        <section id="multiSection" class="multi-hidden">
+          <label class="field-label" for="multiOutputSelect">多人输出方式</label>
+          <sp-picker id="multiOutputSelect" size="m">
+            <sp-menu slot="options">
+              <sp-menu-item value="original" selected>原图对齐</sp-menu-item>
+              <sp-menu-item value="cutout">抠出对齐</sp-menu-item>
+            </sp-menu>
+          </sp-picker>
+          <div class="multi-heading"><span id="multiCountLabel">人物配对</span><button id="multiDetectButton" class="command-button secondary-button">重新检测</button></div>
+          <div class="field-label">原图人物 A</div>
+          <div id="multiSources" class="multi-avatars"></div>
+          <div class="field-label">目标人物 B 与原图配对</div>
+          <div id="multiPairs"></div>
+          <div id="multiSummary" class="multi-summary" aria-live="polite"></div>
+          <button id="multiConfirmButton" class="command-button secondary-button multi-hidden">仍按当前配对输出</button>
+          <div id="multiResults" class="multi-summary" aria-live="polite"></div>
+        </section>
         <label class="field-label" for="prioritySelect">对齐优先级</label>
         <sp-picker id="prioritySelect" size="m">
           <sp-menu slot="options">
@@ -84,7 +111,7 @@
       <footer class="plugin-meta">
         <div class="meta-row">
           <span>版本</span>
-          <strong>1.0.10</strong>
+          <strong>2.0.0</strong>
         </div>
         <div class="meta-row">
           <span>制作人</span>

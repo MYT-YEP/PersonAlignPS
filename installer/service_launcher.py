@@ -10,7 +10,7 @@ import time
 from urllib.error import URLError
 from urllib.request import urlopen
 
-from server import VERSION, main
+from server_unified import VERSION, main
 
 
 HOST = os.environ.get("PERSON_ALIGN_HOST", "127.0.0.1")
@@ -49,6 +49,10 @@ def run() -> int:
     running = _running_version()
     if running:
         print(f"\n本地服务已经在运行，版本：{running}")
+        if running != VERSION:
+            print(f"请关闭旧服务，再启动本程序。当前面板需要 {VERSION} 服务。")
+            input("\n按回车键关闭...")
+            return 1
         print("可直接返回 Photoshop 使用插件。")
         time.sleep(4)
         return 0

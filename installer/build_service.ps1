@@ -1,11 +1,12 @@
 param(
-    [switch]$SkipClean
+    [switch]$SkipClean,
+    [string]$Python
 )
 
 $ErrorActionPreference = "Stop"
 
 $ProjectRoot = Split-Path -Parent $PSScriptRoot
-$Python = Join-Path $ProjectRoot ".venv\Scripts\python.exe"
+if (-not $Python) { $Python = Join-Path $ProjectRoot ".venv\Scripts\python.exe" }
 $Icon = Join-Path $PSScriptRoot "assets\person-align.ico"
 
 if (-not (Test-Path -LiteralPath $Python)) {
@@ -16,6 +17,7 @@ if (-not (Test-Path -LiteralPath $Python)) {
 if ($LASTEXITCODE -ne 0) {
     throw "Could not generate the installer icon."
 }
+& (Join-Path $ProjectRoot 'multiperson\install-model.ps1')
 
 $Arguments = @(
     "--noconfirm",
@@ -24,7 +26,9 @@ $Arguments = @(
     "--name", "PersonAlignService",
     "--icon", $Icon,
     "--paths", (Join-Path $ProjectRoot "service"),
+    "--paths", (Join-Path $ProjectRoot "multiperson"),
     "--collect-all", "mediapipe",
+    "--add-data", "$(Join-Path $ProjectRoot 'multiperson\models\pose_landmarker_full.task');models",
     "--distpath", (Join-Path $PSScriptRoot "dist"),
     "--workpath", (Join-Path $PSScriptRoot "build"),
     "--specpath", $PSScriptRoot,

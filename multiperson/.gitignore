@@ -1,0 +1,6 @@
+models/*.task
+build/
+dist/
+output/
+*.spec
+test-output/

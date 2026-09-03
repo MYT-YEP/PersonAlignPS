@@ -636,11 +636,23 @@ function attachEvents() {
   }
 
   state.initialized = true;
-  byId("setSourceButton").addEventListener("click", () => rememberLayer("source"));
-  byId("setTargetButton").addEventListener("click", () => rememberLayer("target"));
-  byId("alignButton").addEventListener("click", runAlignment);
+  const multi = require("./multi.js").createController({
+    state, byId, resolveLayers, readLayerPixels, encodePacket, decodePacket,
+    serviceJson, setBusy, setStatus, numberValue, layerBounds,
+  });
+  byId("setSourceButton").addEventListener("click", () => { rememberLayer("source"); multi.layersChanged(); });
+  byId("setTargetButton").addEventListener("click", () => { rememberLayer("target"); multi.layersChanged(); });
+  byId("alignButton").addEventListener("click", () => multi.enabled() ? multi.run() : runAlignment());
   byId("checkServiceButton").addEventListener("click", checkService);
-  byId("refreshButton").addEventListener("click", refreshState);
+  byId("refreshButton").addEventListener("click", () => {
+    if (state.busy) return;
+    multi.reset();
+    state.source = null;
+    state.target = null;
+    state.documentId = null;
+    renderLayerState();
+    setStatus("已清空图层选择", "", "请重新设置原人物图层和 AI 合成图层");
+  });
   renderLayerState();
   refreshState();
 }

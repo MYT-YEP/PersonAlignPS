@@ -1,7 +1,27 @@
 # 人物自动对齐 Photoshop 插件
 
-[下载 v1.0.10 安装器](https://github.com/MYT-YEP/PersonAlignPS/releases/download/v1.0.10/PersonAlignPS-1.0.10-Setup.exe)
-| [版本与校验信息](https://github.com/MYT-YEP/PersonAlignPS/releases/tag/v1.0.10)
+## 2.0.0 更新
+
+多人新增 **原图对齐（默认）/ 抠出对齐**。两种方式使用同一人物配对和变换矩阵：原图对齐保留整张原图、背景及原有透明度一起变换；抠出对齐仅输出已选择的人物。每组配对生成一层，不会修改输入图层。单人流程及已调好的对齐参数不变。
+
+图层选择区的刷新图标现在会同时清空原图、目标图层、头像、配对与待确认结果，随后可重新选择；不会删除 Photoshop 中的实际图层。请使用完整 2.0.0 安装器更新面板和本地服务。详见 [2.0.0 更新记录](docs/RELEASE-2.0.0.md)。
+
+## 1.1.1 修复
+
+修复多人模式中某个人未检出面部密集点时的 `argument of type 'NoneType' is not iterable` 错误。面部点缺失不再中断整批检测；保留躯干检测和头像选择。单人算法、权重及参数不变；2.0.0 包含此修复。详见 [修复记录](docs/RELEASE-1.1.1.md)。
+
+同时过滤分块检测中无真实面部、且大部分蒙版被已确认人物覆盖的重复身体候选，避免把腿部或合并人体显示为额外头像。独立的无脸人体仍可选用整体轮廓。严重遮挡、人物互相覆盖时仍可能漏检，建议先拆层。
+
+## 1.1.0 更新
+
+在 1.0.10 原面板中新增人数：**一人、两人、三人、四人**。一人继续原单人流程；多人自动检测并显示头像，由操作员逐个选择 A 到 B 的对应关系后对齐。置信度低于 70% 或姿态差异较大时先提醒并等待确认，后台不会更改配对。原有优先级、变换模式、重采样和不透明度选项不变。
+
+完整用法、升级说明和边界见 [人数与配对说明](multiperson/README.md)。推荐使用 2.0.0 完整安装器，同时更新面板和本地服务。
+
+[下载 v2.0.0 安装器](https://github.com/MYT-YEP/PersonAlignPS/releases/download/v2.0.0/PersonAlignPS-2.0.0-Setup.exe)
+| [手动面板包](https://github.com/MYT-YEP/PersonAlignPS/releases/download/v2.0.0/PersonAlignPS-2.0.0-manual.zip)
+| [完整源码包](https://github.com/MYT-YEP/PersonAlignPS/releases/download/v2.0.0/PersonAlignPS-2.0.0-source.zip)
+| [版本与校验信息](https://github.com/MYT-YEP/PersonAlignPS/releases/tag/v2.0.0)
 | [从源码构建](docs/BUILD.md)
 
 开源许可证：[MIT](LICENSE)。制作人及版权所有者：**麦芽糖的羟基**。
@@ -12,7 +32,7 @@ EXE 作为 GitHub Release 附件分发，Git 仓库仅保存源码、图标、�
 
 插件只进行几何配准，不换脸、不生成或修复人物，也不会修改原图层。
 
-- 当前版本：`1.0.10`
+- 当前版本：`2.0.0`（单人算法基线 `1.0.10`）
 - 制作人：`麦芽糖的羟基`
 - 版权所有者：`麦芽糖的羟基`
 - 适配：Adobe Photoshop 2026，最低支持 Photoshop 25.0
@@ -41,12 +61,12 @@ EXE 作为 GitHub Release 附件分发，Git 仓库仅保存源码、图标、�
 
 ## 一键安装
 
-发布版安装器为 `PersonAlignPS-1.0.10-Setup.exe`，已经内置 Python 3.12、
+本地构建安装器为 `PersonAlignPS-2.0.0-Setup.exe`，已经内置 Python 3.12、
 MediaPipe、OpenCV、NumPy 和模型文件。目标电脑不需要安装 Python，也不需要
 Creative Cloud Desktop，安装过程可以离线完成。
 
 1. 关闭 Photoshop。
-2. 双击 `PersonAlignPS-1.0.10-Setup.exe`，在系统询问时允许管理员权限。
+2. 双击 `PersonAlignPS-2.0.0-Setup.exe`，在系统询问时允许管理员权限。
 3. 安装器会从 Windows 注册表自动识别 Photoshop 安装目录。
 4. 确认所选目录中存在 `Photoshop.exe`；未自动识别时手动选择该目录。
 5. 点击安装。安装器会把手工插件包直接解压到 Photoshop 的 `Plug-ins` 文件夹，
@@ -69,7 +89,7 @@ SHA256 校验值；确认一致后，可在提示中选择“更多信息 > 仍�
 4. 打开 `增效工具 > 人物自动对齐`。
 5. 点击 `检查本地服务`。
 
-面板显示“本地服务已连接”及版本号后即可开始操作。`1.0.10` 的服务检查会同时
+面板显示“本地服务已连接”及版本号后即可开始操作。服务检查会同时
 初始化 MediaPipe 关键点模型，不再只检查端口是否开启。
 
 ## 图层准备

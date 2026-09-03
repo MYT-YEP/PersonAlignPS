@@ -1,15 +1,15 @@
 #define MyAppName "人物自动对齐"
-#define MyAppVersion "1.0.10"
+#define MyAppVersion "2.0.0"
 #define MyAppPublisher "麦芽糖的羟基"
-#define MyPluginFolder "PersonAlignPS-1.0.10"
-#define MyPluginZip "PersonAlignPS-1.0.10-manual.zip"
+#define MyPluginFolder "PersonAlignPS-2.0.0"
+#define MyPluginZip "PersonAlignPS-2.0.0-manual.zip"
 
 [Setup]
 AppId={{53D47F82-087A-4D07-A8A5-39E8A3F9A50E}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
-VersionInfoVersion=1.0.10.0
+VersionInfoVersion=2.0.0.0
 VersionInfoCompany={#MyAppPublisher}
 VersionInfoDescription={#MyAppName} Photoshop 插件安装程序
 VersionInfoProductName={#MyAppName}
@@ -24,7 +24,7 @@ OutputDir=output
 OutputBaseFilename=PersonAlignPS-{#MyAppVersion}-Setup
 SetupIconFile=assets\person-align.ico
 UninstallDisplayIcon={app}\person-align.ico
-Compression=lzma2/ultra64
+Compression=lzma2/normal
 SolidCompression=yes
 WizardStyle=modern
 CloseApplications=no
@@ -41,6 +41,13 @@ Source: "assets\person-align.ico"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\release\{#MyPluginZip}"; DestDir: "{tmp}"; DestName: "{#MyPluginZip}"; Flags: deleteafterinstall
 Source: "..\README.md"; DestDir: "{app}"; DestName: "README.md"; Flags: ignoreversion
 Source: "..\LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreversion
+Source: "..\multiperson\README.md"; DestDir: "{app}"; DestName: "MULTI-README.md"; Flags: ignoreversion
+Source: "..\THIRD_PARTY_NOTICES.md"; DestDir: "{app}"; Flags: ignoreversion
+
+[InstallDelete]
+Type: filesandordirs; Name: "{code:GetPluginsDir}\PersonAlignPS-1.0.10"
+Type: filesandordirs; Name: "{code:GetPluginsDir}\PersonAlignPS-1.1.0"
+Type: filesandordirs; Name: "{code:GetPluginsDir}\PersonAlignPS-1.1.1"
 
 [Icons]
 Name: "{commondesktop}\人物自动对齐本地服务"; Filename: "{app}\PersonAlignService.exe"; WorkingDir: "{app}"; IconFilename: "{app}\person-align.ico"; Comment: "启动 Photoshop 人物自动对齐插件的本地服务"

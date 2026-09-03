@@ -10,4 +10,6 @@ if (-not (Test-Path -LiteralPath $VenvPython)) {
 
 Set-Location -LiteralPath $ProjectRoot
 & $VenvPython -m unittest discover -s tests -v
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& $VenvPython -m unittest discover -s multiperson/tests -v
 exit $LASTEXITCODE

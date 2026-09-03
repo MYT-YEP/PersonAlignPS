@@ -1,3 +1,4 @@
+param([string]$Python)
 $ErrorActionPreference = "Stop"
 
 $ProjectRoot = Split-Path -Parent $PSScriptRoot
@@ -7,17 +8,18 @@ if (-not (Test-Path -LiteralPath $InnoCompiler)) {
     throw "Inno Setup compiler not found: $InnoCompiler"
 }
 
-& (Join-Path $PSScriptRoot "build_service.ps1")
+& (Join-Path $PSScriptRoot "build_service.ps1") -Python $Python
 if ($LASTEXITCODE -ne 0) {
     throw "Service build failed."
 }
 
-& $InnoCompiler (Join-Path $PSScriptRoot "PersonAlignPS.iss")
+& (Join-Path $ProjectRoot 'scripts\package.ps1')
+& $InnoCompiler /Qp (Join-Path $PSScriptRoot "PersonAlignPS.iss")
 if ($LASTEXITCODE -ne 0) {
     throw "Installer build failed."
 }
 
-$Installer = Join-Path $PSScriptRoot "output\PersonAlignPS-1.0.10-Setup.exe"
+$Installer = Join-Path $PSScriptRoot "output\PersonAlignPS-2.0.0-Setup.exe"
 if (-not (Test-Path -LiteralPath $Installer)) {
     throw "Installer output was not created."
 }

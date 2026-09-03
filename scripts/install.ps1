@@ -115,6 +115,7 @@ if ($LASTEXITCODE -ne 0) {
 
 Write-Host ""
 Write-Host "Setup complete. Run the service launcher, then load the plugin in Photoshop." -ForegroundColor Green
+& (Join-Path $ProjectRoot 'multiperson\install-model.ps1')
 Write-Host ""
 if (-not $NonInteractive) {
     Read-Host "Press Enter to close"

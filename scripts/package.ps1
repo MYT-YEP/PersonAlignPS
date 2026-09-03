@@ -21,6 +21,9 @@ $items = @(
     "tests",
     "README.md",
     "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    ".gitignore",
+    ".gitattributes",
     "VERSION"
 )
 
@@ -28,11 +31,30 @@ try {
     foreach ($item in $items) {
         Copy-Item -LiteralPath (Join-Path $ProjectRoot $item) -Destination $Staging -Recurse
     }
+    $MultiStage = Join-Path $Staging 'multiperson'
+    New-Item -ItemType Directory -Path $MultiStage | Out-Null
+    Copy-Item -LiteralPath (Join-Path $ProjectRoot 'multiperson\.gitignore') -Destination $MultiStage
+    foreach ($pattern in @('*.py', '*.json', '*.ps1', 'README.md')) {
+        Get-ChildItem -LiteralPath (Join-Path $ProjectRoot 'multiperson') -File -Filter $pattern | Copy-Item -Destination $MultiStage
+    }
+    Copy-Item -LiteralPath (Join-Path $ProjectRoot 'multiperson\tests') -Destination $MultiStage -Recurse
+    Copy-Item -LiteralPath (Join-Path $ProjectRoot 'docs') -Destination $Staging -Recurse
+    $InstallerStage = Join-Path $Staging 'installer'
+    New-Item -ItemType Directory -Path $InstallerStage | Out-Null
+    foreach ($pattern in @('*.py', '*.ps1', '*.iss')) {
+        Get-ChildItem -LiteralPath (Join-Path $ProjectRoot 'installer') -File -Filter $pattern | Copy-Item -Destination $InstallerStage
+    }
+    foreach ($dir in @('assets', 'lang')) {
+        Copy-Item -LiteralPath (Join-Path $ProjectRoot "installer\$dir") -Destination $InstallerStage -Recurse
+    }
     Get-ChildItem -LiteralPath $ProjectRoot -File -Filter "*.cmd" |
         Copy-Item -Destination $Staging
 
     Get-ChildItem -LiteralPath $Staging -Recurse -Directory -Filter "__pycache__" |
-        Remove-Item -Recurse -Force
+        ForEach-Object {
+            if (-not $_.FullName.StartsWith($Staging + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) { throw 'Unsafe staging cleanup' }
+            Remove-Item -LiteralPath $_.FullName -Recurse -Force
+        }
 
     if (Test-Path -LiteralPath $SourceArchive) {
         Remove-Item -LiteralPath $SourceArchive -Force
@@ -50,6 +72,9 @@ try {
 }
 finally {
     if (Test-Path -LiteralPath $Staging) {
+        $Resolved = (Resolve-Path -LiteralPath $Staging).Path
+        $TempRoot = [IO.Path]::GetFullPath($env:TEMP).TrimEnd('\') + '\'
+        if (-not $Resolved.StartsWith($TempRoot, [StringComparison]::OrdinalIgnoreCase) -or (Split-Path $Resolved -Leaf) -ne $StagingName) { throw 'Unsafe staging cleanup target' }
         Remove-Item -LiteralPath $Staging -Recurse -Force
     }
 }

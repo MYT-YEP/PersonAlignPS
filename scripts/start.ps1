@@ -36,7 +36,7 @@ if ($ProjectRoot -match "[^\x00-\x7F]") {
 }
 
 $VenvPython = Join-Path $RuntimeRoot ".venv\Scripts\python.exe"
-$ServerScript = Join-Path $RuntimeRoot "service\server.py"
+$ServerScript = Join-Path $RuntimeRoot "service\server_unified.py"
 
 if (-not (Test-Path -LiteralPath $VenvPython)) {
     Write-Host ""
