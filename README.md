@@ -1,5 +1,14 @@
 # 人物自动对齐 Photoshop 插件
 
+## 下载 2.0.0
+
+| 平台 | 完整安装包 | 源码 | 版本与校验 |
+| --- | --- | --- | --- |
+| Windows 正式版 | [下载 EXE](https://github.com/MYT-YEP/PersonAlignPS/releases/download/v2.0.0/PersonAlignPS-2.0.0-Setup.exe) | [Windows 源码](https://github.com/MYT-YEP/PersonAlignPS/releases/download/v2.0.0/PersonAlignPS-2.0.0-source.zip) | [Windows 发布页](https://github.com/MYT-YEP/PersonAlignPS/releases/tag/v2.0.0) |
+| Mac 测试版 | [下载通用 PKG](https://github.com/MYT-YEP/PersonAlignPS/releases/download/v2.0.0-macos/PersonAlignPS-2.0.0-macOS-Universal.pkg) | [Mac 源码](https://github.com/MYT-YEP/PersonAlignPS/releases/download/v2.0.0-macos/PersonAlignPS-2.0.0-macOS-source.zip) | [Mac 发布页](https://github.com/MYT-YEP/PersonAlignPS/releases/tag/v2.0.0-macos) |
+
+Mac 版面向 macOS 14.5 及以上的 Apple 芯片和 Intel 机型。安装包尚未通过 Apple Developer ID 签名和公证，待 Mac 实机验证。请先阅读 [Mac 使用说明](installer/macos/使用说明.txt)。开发者可查看 [Mac 构建说明](installer/macos/README.md)。下文的 EXE、CMD 与 Windows 路径仅适用于 Windows 版。
+
 ## 2.0.0 更新
 
 多人新增 **原图对齐（默认）/ 抠出对齐**。两种方式使用同一人物配对和变换矩阵：原图对齐保留整张原图、背景及原有透明度一起变换；抠出对齐仅输出已选择的人物。每组配对生成一层，不会修改输入图层。单人流程及已调好的对齐参数不变。
@@ -18,14 +27,11 @@
 
 完整用法、升级说明和边界见 [人数与配对说明](multiperson/README.md)。推荐使用 2.0.0 完整安装器，同时更新面板和本地服务。
 
-[下载 v2.0.0 安装器](https://github.com/MYT-YEP/PersonAlignPS/releases/download/v2.0.0/PersonAlignPS-2.0.0-Setup.exe)
-| [手动面板包](https://github.com/MYT-YEP/PersonAlignPS/releases/download/v2.0.0/PersonAlignPS-2.0.0-manual.zip)
-| [完整源码包](https://github.com/MYT-YEP/PersonAlignPS/releases/download/v2.0.0/PersonAlignPS-2.0.0-source.zip)
-| [版本与校验信息](https://github.com/MYT-YEP/PersonAlignPS/releases/tag/v2.0.0)
-| [从源码构建](docs/BUILD.md)
+[Windows 手动面板包](https://github.com/MYT-YEP/PersonAlignPS/releases/download/v2.0.0/PersonAlignPS-2.0.0-manual.zip)
+| [Windows 构建说明](docs/BUILD.md)
 
 开源许可证：[MIT](LICENSE)。制作人及版权所有者：**麦芽糖的羟基**。
-EXE 作为 GitHub Release 附件分发，Git 仓库仅保存源码、图标、构建脚本和文档。
+EXE 和 PKG 作为 GitHub Release 附件分发，Git 仓库仅保存源码、图标、构建脚本和文档。
 
 `PersonAlignPS` 用于把原始人物图层自动移动、缩放和旋转到 AI 合成图中的
 人物位置，为后续换脸、细节替换、纹理叠加和人工融合提供定位层。

@@ -1,0 +1,74 @@
+#!/bin/bash
+set -eu
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+umask 022
+[[ "$3" == / ]] || exit 1
+app="/Applications/人物自动对齐本地服务.app"
+panel="PersonAlignPS-2.0.0"
+source_dir="$app/Contents/Resources/$panel"
+[[ -f "$source_dir/manifest.json" && -x "$app/Contents/MacOS/PersonAlignService" ]] || exit 1
+
+install_panel() {
+    local directory="$1" plugins="$1/Plug-ins" destination="$1/Plug-ins/$panel"
+    local stage previous existing_id
+    [[ -d "$directory" && ! -L "$directory" && ! -L "$plugins" && ! -L "$destination" ]] || return 1
+    if [[ -e "$destination" ]]; then
+        existing_id=$(/usr/bin/plutil -extract id raw -o - "$destination/manifest.json" 2>/dev/null) || return 1
+        [[ "$existing_id" == "com.dq.person-align" ]] || return 1
+        if /usr/bin/diff -qr "$source_dir" "$destination" >/dev/null; then return 0; fi
+    fi
+    /bin/mkdir -p "$plugins" || return 1
+    stage=$(/usr/bin/mktemp -d "$directory/.personalign.XXXXXXXX") || return 1
+    /usr/bin/ditto "$source_dir" "$stage/new" || return 1
+    if [[ -d "$destination" ]]; then
+        previous="$stage/~previous"
+        /bin/mv "$destination" "$previous" || return 1
+    fi
+    if ! /bin/mv "$stage/new" "$destination"; then
+        if [[ -d "$stage/~previous" ]]; then /bin/mv "$previous" "$destination"; fi
+        return 1
+    fi
+    if [[ -d "$stage/~previous" ]]; then echo "已保留旧面板 $stage/~previous"; fi
+    /bin/rmdir "$stage" 2>/dev/null || true
+    echo "面板已安装到 $destination"
+}
+
+supported_version() {
+    if [[ "$1" =~ ^24\.([0-9]+)($|\.) ]]; then
+        (( 10#${BASH_REMATCH[1]} >= 4 ))
+    else
+        [[ "$1" =~ ^2[567]($|\.) ]]
+    fi
+}
+
+installed=0
+for year in 2023 2024 2025 2026; do
+    directory="/Applications/Adobe Photoshop $year"
+    plist="$directory/Adobe Photoshop $year.app/Contents/Info.plist"
+    [[ -f "$plist" ]] || continue
+    bundle_id=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$plist" 2>/dev/null) || continue
+    [[ "$bundle_id" == com.adobe.Photoshop || "$bundle_id" == com.adobe.photoshop ]] || continue
+    version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$plist" 2>/dev/null) || continue
+    supported_version "$version" || continue
+    if install_panel "$directory"; then
+        installed=$((installed + 1))
+    else
+        echo "未能写入 $directory，请从服务窗口显示面板文件并手动复制。" >&2
+    fi
+done
+if [[ "$installed" == 0 ]]; then
+    echo "未找到可写入的标准 Photoshop 目录。请从服务窗口手动安装面板。"
+fi
+
+# Install the shortcut as the console user. Never write user-controlled paths as root.
+user=$(/usr/bin/stat -f '%Su' /dev/console)
+if [[ -n "$user" && "$user" != root && "$user" != loginwindow && "$user" != _* ]]; then
+    uid=$(/usr/bin/id -u "$user")
+    /bin/launchctl asuser "$uid" /usr/bin/sudo -H -u "#$uid" /bin/bash -c '
+        link="$HOME/Desktop/人物自动对齐本地服务.app"
+        if [[ -d "$HOME/Desktop" && ! -e "$link" && ! -L "$link" ]]; then
+            /bin/ln -s "$1" "$link"
+        fi
+    ' shortcut "$app" || echo "未能创建桌面快捷方式，请从应用程序启动。"
+fi
+exit 0

@@ -6,7 +6,9 @@ const {pathToFileURL}=require('node:url');
 const assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'../..');
 const out=path.join(root,'multiperson/test-output');
-const multi=fs.readFileSync(path.join(root,'plugin/multi.js'),'utf8');
+const panel=process.env.PERSON_ALIGN_PANEL || path.join(root,'plugin');
+const multi=fs.readFileSync(path.join(panel,'multi.js'),'utf8');
+const adapter=fs.existsSync(path.join(panel,'macos.js')) ? fs.readFileSync(path.join(panel,'macos.js'),'utf8') : null;
 
 (async()=>{
   fs.mkdirSync(out,{recursive:true});
@@ -14,7 +16,7 @@ const multi=fs.readFileSync(path.join(root,'plugin/multi.js'),'utf8');
   try {
     const page=await browser.newPage({viewport:{width:360,height:900}});
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
-    await page.addInitScript(({multi})=>{
+    await page.addInitScript(({multi,adapter})=>{
       class Picker extends HTMLElement {
         constructor(){super();this.attachShadow({mode:'open'});this._value='';}
         get value(){return this._value||this.getAttribute('value')||this.querySelector('[selected]')?.getAttribute('value')||'';}
@@ -40,10 +42,11 @@ const multi=fs.readFileSync(path.join(root,'plugin/multi.js'),'utf8');
           getData:async()=>new Uint8Array(64*64*4).fill(mock.changed?123:255),dispose(){}}}),
         createImageDataFromBuffer:async()=>({dispose(){}}),putPixels:async()=>{}
       }};
-      const module={exports:{}};
-      const require=id=>{if(id==='photoshop')return photoshop;if(id==='uxp')return {entrypoints:{setup(){}}};if(id==='./multi.js')return module.exports;throw new Error(id);};
+      const module={exports:{}},mac={exports:{}};
+      const require=id=>{if(id==='photoshop')return photoshop;if(id==='uxp')return {entrypoints:{setup(){}}};if(id==='./multi.js')return module.exports;if(id==='./macos.js')return mac.exports;throw new Error(id);};
+      if(adapter) new Function('require','module',adapter)(require,mac);
       new Function('require','module',multi)(require,module);window.require=require;
-    },{multi});
+    },{multi,adapter});
     const requests=[],renderModes=[];let low=false,oneSource=false,serviceVersion='2.0.0';
     const pixel='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=';
     const fixturePath=path.join(out,'four/avatars.json');
@@ -70,10 +73,22 @@ const multi=fs.readFileSync(path.join(root,'plugin/multi.js'),'utf8');
       }
       return route.fulfill({status:200,headers,contentType:'application/json',body:JSON.stringify(data)});
     });
-    await page.goto(pathToFileURL(path.join(root,'plugin/index.html')).href);
+    await page.goto(pathToFileURL(path.join(panel,'index.html')).href);
     await page.click('#setSourceButton');
     await page.evaluate(()=>mock.doc.activeLayers=[mock.target]);
     await page.click('#setTargetButton');
+    if(adapter) {
+      await page.evaluate(()=>{
+        const imaging=window.require('photoshop').imaging;
+        mock.read=imaging.getPixels;
+        imaging.getPixels=async()=>{throw new Error('Photoshop Error. Code: -32005.')};
+      });
+      await page.click('#alignButton');
+      await page.waitForFunction(()=>document.querySelector('#resultText').textContent.includes('智能对象（-32005）'));
+      assert.equal(requests.filter(p=>p==='/align').length,0);
+      assert.equal(await page.evaluate(()=>mock.created.length),0);
+      await page.evaluate(()=>window.require('photoshop').imaging.getPixels=mock.read);
+    }
     await page.click('#alignButton');
     await page.waitForFunction(()=>document.querySelector('#statusText').textContent==='人物对齐完成');
     assert.equal(requests.filter(x=>x==='/align').length,1);

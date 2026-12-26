@@ -19,6 +19,8 @@ installer/build/
 installer/dist/
 installer/output/
 installer/*.spec
+installer/macos/node_modules/
+*.pkg
 *.exe
 *.zip
 *.ccx

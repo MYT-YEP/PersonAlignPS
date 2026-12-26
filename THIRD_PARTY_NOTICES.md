@@ -4,6 +4,9 @@
 此许可证不替代下列第三方软件、模型和翻译资源的许可证。
 
 - Python: https://www.python.org/psf/license/
+- Mac 版使用 Astral 提供的 [CPython 独立构建](https://github.com/astral-sh/python-build-standalone)，以及 [PyObjC](https://github.com/ronaldoussoren/pyobjc) 和 [Matplotlib](https://matplotlib.org/)。
+- Mac 构建工具包括 [Zig](https://ziglang.org/)、[macholib](https://github.com/ronaldoussoren/macholib) 和 [Electron osx-sign](https://github.com/electron/osx-sign)。安装器不要求用户安装这些工具。
+- Mac 版的 `assets.lock.json` 记录了下载地址、目标架构及 SHA-256。运行库和 wheel 内的许可文件保留在应用包内。已排除 MediaPipe 通用 wheel 中三个未使用的同名子目录内的占位扩展。
 - MediaPipe 与其模型资源: https://github.com/google-ai-edge/mediapipe
 - OpenCV / opencv-contrib-python: https://github.com/opencv/opencv-python
 - NumPy: https://github.com/numpy/numpy

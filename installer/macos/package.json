@@ -1,0 +1,9 @@
+{
+  "name": "personalignps-macos-builder",
+  "version": "2.0.0",
+  "private": true,
+  "engines": {"node": ">=22.12.0"},
+  "devDependencies": {
+    "@electron/osx-sign": "2.7.3"
+  }
+}

@@ -1,0 +1,16 @@
+#!/bin/bash
+set -eu
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+if [[ "$3" != / ]]; then
+    echo "请选择当前启动磁盘。" >&2
+    exit 1
+fi
+app="/Applications/人物自动对齐本地服务.app"
+if [[ -L "$app" ]] || { [[ -e "$app" ]] && [[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Contents/Info.plist" 2>/dev/null || true)" != com.dq.person-align.service ]]; }; then
+    echo "应用程序目录中已有同名的其他项目，安装已停止。" >&2
+    exit 1
+fi
+if /usr/bin/pgrep -f "^$app/Contents/MacOS/PersonAlignService( |$)" >/dev/null; then
+    echo "请先退出人物自动对齐本地服务。" >&2
+    exit 1
+fi

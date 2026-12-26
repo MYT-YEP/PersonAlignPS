@@ -8,3 +8,4 @@
 *.isl text eol=crlf
 *.png binary
 *.ico binary
+installer/macos/** text eol=lf
